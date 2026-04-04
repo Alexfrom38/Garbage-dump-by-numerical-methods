@@ -36,7 +36,7 @@ void Cholesky_Decomposition(const double *__restrict A, double *__restrict L, co
                 const __m256d vLrowI = _mm256_loadu_pd(&L_row_i[k + 0]);
                 const __m256d vLrowJ = _mm256_loadu_pd(&L_j_row[k + 0]);
 
-                vsum = _mm256_fmadd_pd(vLrowI, vLrowJ, vsuma);
+                vsum = _mm256_fmadd_pd(vLrowI, vLrowJ, vsum);
 
                 const __m256d vLrowI_strd_1 = _mm256_loadu_pd(&L_row_i[k + 4]);
                 const __m256d vLrowJ_strd_1 = _mm256_loadu_pd(&L_j_row[k + 4]);
